@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para Allison Vega 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+    h1 {
+      color: white;
+      font-size: 3em;
+      text-shadow: 2px 2px 5px #c0392b;
+      animation: latir 1.5s infinite;
+      margin: 0 12px;
+      text-align: center;
+    }
+    p {
+      font-size: 1.5em;
+      color: #fff;
+      margin: 16px 12px 0;
+      text-shadow: 1px 1px 3px #c0392b;
+      text-align: center;
+    }
+    @keyframes latir {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+    .corazon {
+      position: absolute;
+      top: -10px;
+      font-size: 24px;
+      color: red;
+      animation: caer 5s linear infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes caer {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+    .firma { opacity: .9; font-style: italic; font-size: 1rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>💖 Para mi amada Allison Vega 💖</h1>
+  <p>Eres la razón de mi felicidad ✨❤️</p>
+  <p class="firma">Con todo mi cariño — Tu amor</p>
+
+  <script>
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.innerHTML = Math.random() < 0.33 ? "💖" : (Math.random() < 0.5 ? "💘" : "💞");
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(corazon);
+      setTimeout(() => corazon.remove(), 6000);
+    }
+    setInterval(crearCorazon, 400);
+  </script>
+</body>
+</html>
